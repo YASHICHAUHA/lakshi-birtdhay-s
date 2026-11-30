@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --bg-blush: #fff7fa;
+  --bg-rose: #fff0f6;
+  --pink-soft: #ffdce8;
+  --pink-petal: #f9b8d0;
+  --pink-berry: #d83b78;
+  --pink-deep: #9f1f56;
+  --text-plum: #4a153b;
+  --text-muted: #7f4b6a;
+  --gold-champagne: #e9b97d;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-script: var(--font-script);
+}
+
+body {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(255, 206, 226, 0.55), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(255, 224, 236, 0.65), transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(252, 214, 230, 0.45), transparent 50%),
+    #fff7fa;
+  color: var(--text-plum);
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes floatPetal {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(105vh) translateX(35px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes flameFlicker {
+  0%,
+  100% {
+    transform: scaleY(1) scaleX(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  33% {
+    transform: scaleY(1.12) scaleX(0.92) rotate(3deg);
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(0.94) scaleX(1.04) rotate(-3deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes sparklePulse {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes smokeRise {
+  0% {
+    transform: translateY(0) scale(0.7);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.5);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 0.9s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.animate-sparkle {
+  animation: sparklePulse 2.4s ease-in-out infinite;
+}
+
+.animate-smoke {
+  animation: smokeRise 1.6s ease-out forwards;
+}
+
+.glass-pink {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(244, 165, 198, 0.45);
+  box-shadow:
+    0 18px 45px -20px rgba(216, 59, 120, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.pink-ribbon-shadow {
+  box-shadow: 0 12px 30px -10px rgba(216, 59, 120, 0.35);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff0f5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f5a9c7;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e57ba6;
+}
