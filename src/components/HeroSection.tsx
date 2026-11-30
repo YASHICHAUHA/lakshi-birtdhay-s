@@ -42,7 +42,7 @@ export function HeroSection({
     <Box
       component="section"
       id="top"
-      sx={{ position: "relative", zIndex: 1, pt: { xs: 4, sm: 6 }, pb: 6, px: 2 }}
+      sx={{ position: "relative", zIndex: 1, pt: { xs: 2.5, sm: 6 }, pb: { xs: 4, sm: 6 }, px: { xs: 1.5, sm: 2 } }}
     >
       <Container maxWidth="lg" disableGutters>
         <Paper
@@ -50,9 +50,9 @@ export function HeroSection({
           sx={{
             position: "relative",
             overflow: "hidden",
-            borderRadius: { xs: "28px", sm: "40px" },
-            px: { xs: 3, sm: 6, md: 8 },
-            py: { xs: 5, sm: 7, md: 8 },
+            borderRadius: { xs: "26px", sm: "40px" },
+            px: { xs: 2.25, sm: 6, md: 8 },
+            py: { xs: 4, sm: 7, md: 8 },
             bgcolor: "rgba(255, 255, 255, 0.78)",
             backdropFilter: "blur(16px)",
             border: "1px solid rgba(244, 165, 198, 0.5)",
@@ -119,7 +119,7 @@ export function HeroSection({
                 <Typography
                   sx={{
                     fontFamily: "var(--font-script), cursive",
-                    fontSize: { xs: "1.9rem", sm: "2.4rem" },
+                    fontSize: { xs: "1.6rem", sm: "2.4rem" },
                     color: "primary.main",
                     lineHeight: 1.2,
                   }}
@@ -131,7 +131,7 @@ export function HeroSection({
                   variant="h1"
                   sx={{
                     mt: 1,
-                    fontSize: { xs: "2.6rem", sm: "3.75rem", md: "4.2rem" },
+                    fontSize: { xs: "2.25rem", sm: "3.75rem", md: "4.2rem" },
                     lineHeight: 1.06,
                     color: "text.primary",
                   }}
@@ -143,7 +143,7 @@ export function HeroSection({
                   sx={{
                     mt: 0.5,
                     fontFamily: "var(--font-script), cursive",
-                    fontSize: { xs: "2.1rem", sm: "2.9rem" },
+                    fontSize: { xs: "1.85rem", sm: "2.9rem" },
                     fontWeight: 600,
                     background:
                       "linear-gradient(90deg, #D83B78 0%, #EC6A9A 55%, #D9915B 100%)",
@@ -181,10 +181,11 @@ export function HeroSection({
                   direction="row"
                   useFlexGap
                   sx={{
-                    mt: 4,
+                    mt: 3.5,
+                    width: { xs: "100%", sm: "auto" },
                     flexWrap: "wrap",
                     justifyContent: { xs: "center", lg: "flex-start" },
-                    gap: 1.5,
+                    gap: 1.25,
                   }}
                 >
                   <Button
@@ -193,6 +194,7 @@ export function HeroSection({
                     size="large"
                     startIcon={<CelebrationIcon />}
                     onClick={fireSweet17Confetti}
+                    sx={{ width: { xs: "100%", sm: "auto" } }}
                   >
                     Pop Pink Confetti
                   </Button>
@@ -204,6 +206,7 @@ export function HeroSection({
                     color="primary"
                     size="large"
                     startIcon={<CakeIcon />}
+                    sx={{ flex: { xs: "1 1 140px", sm: "0 0 auto" } }}
                   >
                     Blow 17 Candles
                   </Button>
@@ -215,6 +218,7 @@ export function HeroSection({
                     startIcon={<MusicNoteIcon />}
                     onClick={onToggleMusic}
                     sx={{
+                      flex: { xs: "1 1 140px", sm: "0 0 auto" },
                       color: "#8C375D",
                       borderColor: "#F5C6D9",
                       bgcolor: "#FFF5F9",
@@ -373,8 +377,8 @@ export function HeroSection({
                   sx={{
                     position: "absolute",
                     top: -10,
-                    right: -10,
-                    fontSize: 28,
+                    right: { xs: 2, sm: -10 },
+                    fontSize: 26,
                     color: "#E9B97D",
                   }}
                 />
@@ -383,8 +387,8 @@ export function HeroSection({
                   sx={{
                     position: "absolute",
                     bottom: -10,
-                    left: -10,
-                    fontSize: 26,
+                    left: { xs: 2, sm: -10 },
+                    fontSize: 24,
                     color: "#E75480",
                   }}
                 />

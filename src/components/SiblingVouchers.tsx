@@ -210,6 +210,7 @@ export function SiblingVouchers() {
                           size="small"
                           startIcon={<CardGiftcardIcon />}
                           onClick={() => handleClaim(voucher.id)}
+                          sx={{ width: { xs: "100%", sm: "auto" } }}
                         >
                           Claim Voucher
                         </Button>

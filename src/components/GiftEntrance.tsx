@@ -28,18 +28,19 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
+          overflowY: "auto",
           px: 2,
+          py: 5,
           background:
             "radial-gradient(circle at 20% 20%, #FFD6E8 0%, #FFF2F7 45%, #FFE3EE 100%)",
         }}
       >
-        {/* Decorative Silk Ribbon Cross Lines */}
         <Box
           aria-hidden="true"
           sx={{
-            position: "absolute",
+            position: "fixed",
             insetBlock: 0,
-            width: 34,
+            width: { xs: 22, sm: 34 },
             bgcolor: "rgba(244, 143, 177, 0.24)",
             pointerEvents: "none",
           }}
@@ -47,9 +48,9 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
         <Box
           aria-hidden="true"
           sx={{
-            position: "absolute",
+            position: "fixed",
             insetInline: 0,
-            height: 34,
+            height: { xs: 22, sm: 34 },
             bgcolor: "rgba(244, 143, 177, 0.24)",
             pointerEvents: "none",
           }}
@@ -61,20 +62,29 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
             position: "relative",
             maxWidth: 480,
             width: "100%",
-            borderRadius: "36px",
+            borderRadius: { xs: "28px", sm: "36px" },
             border: "2px solid #FFFFFF",
-            bgcolor: "rgba(255, 255, 255, 0.88)",
+            bgcolor: "rgba(255, 255, 255, 0.9)",
             backdropFilter: "blur(18px)",
-            p: { xs: 4, sm: 5.5 },
+            px: { xs: 2.75, sm: 5.5 },
+            py: { xs: 4, sm: 5.5 },
+            mt: 2,
             textAlign: "center",
             boxShadow: "0 30px 70px -20px rgba(216, 59, 120, 0.35)",
           }}
         >
-          <Box sx={{ mt: -8, mb: 1.5, display: "flex", justifyContent: "center" }}>
-            <PinkRibbonBow className="h-14 w-24 drop-shadow-md" />
+          <Box
+            sx={{
+              mt: { xs: -6.5, sm: -8 },
+              mb: 1.5,
+              display: "flex",
+              justifyContent: "center",
+            }}
+          >
+            <PinkRibbonBow className="h-12 w-20 sm:h-14 sm:w-24 drop-shadow-md" />
           </Box>
 
-          <Stack spacing={2} sx={{ alignItems: "center" }}>
+          <Stack spacing={1.75} sx={{ alignItems: "center" }}>
             <Chip
               icon={<AutoAwesomeIcon sx={{ color: "#E59D5C !important" }} />}
               label="SPECIAL BIRTHDAY SURPRISE"
@@ -82,14 +92,15 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
               sx={{
                 bgcolor: "#FFE4EE",
                 color: "#B52B65",
-                letterSpacing: "0.14em",
+                letterSpacing: "0.12em",
+                fontSize: { xs: "0.68rem", sm: "0.75rem" },
               }}
             />
 
             <Typography
               sx={{
                 fontFamily: "var(--font-script), cursive",
-                fontSize: { xs: "2.2rem", sm: "2.8rem" },
+                fontSize: { xs: "2rem", sm: "2.8rem" },
                 color: "#C2185B",
                 lineHeight: 1.1,
               }}
@@ -100,7 +111,7 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
             <Typography
               variant="h3"
               sx={{
-                fontSize: { xs: "1.65rem", sm: "2rem" },
+                fontSize: { xs: "1.45rem", sm: "2rem" },
                 color: "text.primary",
               }}
             >
@@ -123,11 +134,12 @@ export function GiftEntrance({ open, onUnwrap }: GiftEntranceProps) {
               onClick={onUnwrap}
               sx={{
                 mt: 1,
-                px: 4,
+                width: { xs: "100%", sm: "auto" },
+                px: { xs: 3, sm: 4 },
                 py: 1.5,
-                fontSize: "0.98rem",
+                fontSize: { xs: "0.92rem", sm: "0.98rem" },
                 boxShadow: "0 14px 32px -10px rgba(216, 59, 120, 0.55)",
-                "&:hover": { transform: "scale(1.04)" },
+                "&:hover": { transform: "scale(1.03)" },
               }}
             >
               Untie Ribbon &amp; Open Gift

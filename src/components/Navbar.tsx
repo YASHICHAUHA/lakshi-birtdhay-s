@@ -2,6 +2,7 @@
 
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import CelebrationIcon from "@mui/icons-material/Celebration";
+import CloseIcon from "@mui/icons-material/Close";
 import MenuIcon from "@mui/icons-material/Menu";
 import MusicNoteIcon from "@mui/icons-material/MusicNote";
 import PauseCircleIcon from "@mui/icons-material/PauseCircle";
@@ -31,23 +32,25 @@ const NAV_LINKS = [
   { href: "#balloons", label: "Balloons" },
   { href: "#stories", label: "Our Stories" },
   { href: "#letter", label: "Letter" },
+  { href: "#childhood-memories", label: "Scrapbook" },
   { href: "#reasons", label: "17 Reasons" },
   { href: "#vouchers", label: "Coupons" },
-  { href: "#memories", label: "Wishes" },
+  { href: "#memories", label: "Photos & Wishes" },
+  { href: "#fortune", label: "Vibe Check" },
 ];
 
 export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <Box sx={{ position: "sticky", top: 14, zIndex: 1100, px: 2 }}>
+    <Box sx={{ position: "sticky", top: { xs: 10, sm: 14 }, zIndex: 1100, px: { xs: 1.25, sm: 2 } }}>
       <Container maxWidth="lg" disableGutters>
         <AppBar
           position="static"
           elevation={0}
           sx={{
             borderRadius: "9999px",
-            bgcolor: "rgba(255, 255, 255, 0.8)",
+            bgcolor: "rgba(255, 255, 255, 0.84)",
             backdropFilter: "blur(14px)",
             border: "1px solid rgba(244, 165, 198, 0.48)",
             boxShadow: "0 14px 36px -18px rgba(216, 59, 120, 0.28)",
@@ -56,9 +59,10 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
         >
           <Toolbar
             sx={{
-              minHeight: { xs: 56, sm: 62 },
-              px: { xs: 1.5, sm: 2.5 },
+              minHeight: { xs: 52, sm: 62 },
+              px: { xs: 1.25, sm: 2.5 },
               justifyContent: "space-between",
+              gap: 1,
             }}
           >
             <Box
@@ -67,24 +71,26 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
               sx={{
                 display: "flex",
                 alignItems: "center",
-                gap: 1.25,
+                gap: { xs: 0.9, sm: 1.25 },
                 textDecoration: "none",
                 color: "primary.dark",
+                minWidth: 0,
               }}
             >
               <Avatar
                 sx={{
-                  width: 34,
-                  height: 34,
+                  width: { xs: 30, sm: 34 },
+                  height: { xs: 30, sm: 34 },
                   background: "linear-gradient(135deg, #FF9EC2 0%, #E75480 100%)",
                 }}
               >
-                <AutoAwesomeIcon sx={{ fontSize: 18, color: "#FFFFFF" }} />
+                <AutoAwesomeIcon sx={{ fontSize: { xs: 16, sm: 18 }, color: "#FFFFFF" }} />
               </Avatar>
               <Typography
+                noWrap
                 sx={{
                   fontFamily: "var(--font-script), cursive",
-                  fontSize: "1.4rem",
+                  fontSize: { xs: "1.2rem", sm: "1.4rem" },
                   fontWeight: 600,
                   lineHeight: 1,
                 }}
@@ -98,7 +104,7 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
               spacing={0.25}
               sx={{ display: { xs: "none", lg: "flex" } }}
             >
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.slice(0, 6).map((link) => (
                 <Button
                   key={link.href}
                   component="a"
@@ -106,7 +112,8 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
                   size="small"
                   sx={{
                     color: "text.secondary",
-                    px: 1.5,
+                    px: 1.25,
+                    fontSize: "0.82rem",
                     "&:hover": {
                       color: "primary.main",
                       bgcolor: "#FFF0F6",
@@ -119,7 +126,22 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
               ))}
             </Stack>
 
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
+            <Stack direction="row" spacing={{ xs: 0.5, sm: 1 }} sx={{ alignItems: "center", flexShrink: 0 }}>
+              {/* Compact IconButton on xs phones, full Button on sm+ */}
+              <IconButton
+                aria-label={isPlayingMusic ? "Pause birthday chime" : "Play birthday chime"}
+                onClick={onToggleMusic}
+                size="small"
+                sx={{
+                  display: { xs: "inline-flex", sm: "none" },
+                  border: "1px solid #F3A8C7",
+                  bgcolor: "#FFF2F7",
+                  color: "primary.dark",
+                }}
+              >
+                {isPlayingMusic ? <PauseCircleIcon fontSize="small" /> : <MusicNoteIcon fontSize="small" />}
+              </IconButton>
+
               <Button
                 variant="outlined"
                 color="primary"
@@ -129,24 +151,14 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
                   isPlayingMusic ? <PauseCircleIcon /> : <MusicNoteIcon />
                 }
                 sx={{
-                  px: { xs: 1.5, sm: 2 },
+                  display: { xs: "none", sm: "inline-flex" },
+                  px: 2,
                   py: 0.7,
                   fontSize: "0.78rem",
                   bgcolor: "#FFF2F7",
                 }}
               >
-                <Box
-                  component="span"
-                  sx={{ display: { xs: "none", sm: "inline" } }}
-                >
-                  {isPlayingMusic ? "Pause Song" : "Happy Birthday"}
-                </Box>
-                <Box
-                  component="span"
-                  sx={{ display: { xs: "inline", sm: "none" } }}
-                >
-                  {isPlayingMusic ? "Pause" : "Song"}
-                </Box>
+                {isPlayingMusic ? "Pause Chime" : "Play Chime"}
               </Button>
 
               <Button
@@ -154,11 +166,11 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
                 color="primary"
                 size="small"
                 onClick={fireSweet17Confetti}
-                startIcon={<CelebrationIcon />}
+                startIcon={<CelebrationIcon sx={{ fontSize: { xs: 16, sm: 18 } }} />}
                 sx={{
-                  px: { xs: 1.5, sm: 2.25 },
-                  py: 0.75,
-                  fontSize: "0.78rem",
+                  px: { xs: 1.35, sm: 2.25 },
+                  py: { xs: 0.6, sm: 0.75 },
+                  fontSize: { xs: "0.74rem", sm: "0.78rem" },
                 }}
               >
                 Celebrate
@@ -167,6 +179,7 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
               <IconButton
                 aria-label="Open navigation menu"
                 onClick={() => setMobileOpen(true)}
+                size="small"
                 sx={{
                   display: { xs: "inline-flex", lg: "none" },
                   color: "primary.dark",
@@ -186,7 +199,7 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
         slotProps={{
           paper: {
             sx: {
-              width: 260,
+              width: "min(280px, 82vw)",
               bgcolor: "#FFF7FA",
               borderLeft: "1px solid #FAD2E2",
               p: 2,
@@ -194,18 +207,26 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
           },
         }}
       >
-        <Typography
-          sx={{
-            fontFamily: "var(--font-script), cursive",
-            fontSize: "1.8rem",
-            color: "primary.dark",
-            px: 1.5,
-            py: 1,
-          }}
-        >
-          Sweet 17 &bull; Lakshi
-        </Typography>
-        <List>
+        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", px: 1, py: 0.5 }}>
+          <Typography
+            sx={{
+              fontFamily: "var(--font-script), cursive",
+              fontSize: "1.75rem",
+              color: "primary.dark",
+            }}
+          >
+            Sweet 17 &bull; Lakshi
+          </Typography>
+          <IconButton
+            aria-label="Close navigation menu"
+            onClick={() => setMobileOpen(false)}
+            size="small"
+            sx={{ color: "primary.dark" }}
+          >
+            <CloseIcon fontSize="small" />
+          </IconButton>
+        </Stack>
+        <List sx={{ mt: 1 }}>
           {NAV_LINKS.map((link) => (
             <ListItemButton
               key={link.href}
@@ -215,6 +236,7 @@ export function Navbar({ isPlayingMusic, onToggleMusic }: NavbarProps) {
               sx={{
                 borderRadius: 3,
                 mb: 0.5,
+                py: 1,
                 "&:hover": { bgcolor: "#FFE6F0" },
               }}
             >

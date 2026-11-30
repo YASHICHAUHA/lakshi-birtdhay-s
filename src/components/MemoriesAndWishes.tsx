@@ -489,11 +489,13 @@ export function MemoriesAndWishes() {
       <Dialog
         open={activePolaroid !== null}
         onClose={() => setLightboxIdx(null)}
+        fullWidth
         maxWidth="md"
         slotProps={{
           paper: {
             sx: {
-              borderRadius: "28px",
+              m: { xs: 1.5, sm: 4 },
+              borderRadius: { xs: "22px", sm: "28px" },
               bgcolor: "#FFF7FA",
               border: "2px solid #F8BDD5",
               overflow: "hidden",
@@ -502,7 +504,7 @@ export function MemoriesAndWishes() {
         }}
       >
         {activePolaroid && (
-          <DialogContent sx={{ p: 2.5, position: "relative" }}>
+          <DialogContent sx={{ p: { xs: 1.5, sm: 2.5 }, position: "relative" }}>
             <IconButton
               aria-label="Close photo preview"
               onClick={() => setLightboxIdx(null)}

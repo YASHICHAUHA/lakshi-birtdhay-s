@@ -64,7 +64,7 @@ export function BirthdayPageClient() {
       sx={{
         position: "relative",
         minHeight: "100vh",
-        overflowX: "hidden",
+        overflowX: "clip",
         background:
           "radial-gradient(circle at 12% 10%, rgba(255, 206, 226, 0.55), transparent 42%), radial-gradient(circle at 88% 18%, rgba(255, 224, 236, 0.65), transparent 45%), radial-gradient(circle at 50% 85%, rgba(252, 214, 230, 0.45), transparent 50%), #FFF7FA",
         color: "#4A153B",

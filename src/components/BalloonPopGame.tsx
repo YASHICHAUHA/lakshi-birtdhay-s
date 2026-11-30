@@ -71,8 +71,8 @@ export function BalloonPopGame() {
         <Paper
           elevation={0}
           sx={{
-            borderRadius: { xs: "28px", sm: "36px" },
-            p: { xs: 3, sm: 6 },
+            borderRadius: { xs: "26px", sm: "36px" },
+            p: { xs: 2.25, sm: 6 },
             bgcolor: "rgba(255, 255, 255, 0.8)",
             backdropFilter: "blur(14px)",
             border: "1px solid rgba(244, 165, 198, 0.5)",
@@ -152,7 +152,8 @@ export function BalloonPopGame() {
                         : `Pop balloon ${b.id}`
                     }
                     sx={{
-                      height: 126,
+                      minHeight: { xs: 112, sm: 126 },
+                      height: "100%",
                       borderRadius: "20px",
                       display: "flex",
                       flexDirection: "column",
@@ -163,7 +164,7 @@ export function BalloonPopGame() {
                       border: isPopped
                         ? "1.5px dashed #F48FB1"
                         : "1px solid transparent",
-                      p: 1,
+                      p: { xs: 0.75, sm: 1 },
                       textAlign: "center",
                       transition: "transform 180ms ease, background-color 200ms ease",
                       "&:hover": isPopped ? {} : { transform: "scale(1.08)" },
@@ -177,8 +178,7 @@ export function BalloonPopGame() {
                       >
                         <svg
                           viewBox="0 0 70 96"
-                          width="64"
-                          height="88"
+                          className="h-auto w-13 sm:w-16"
                           aria-hidden="true"
                         >
                           <path

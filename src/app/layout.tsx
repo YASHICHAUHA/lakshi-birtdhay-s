@@ -38,7 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakarta.variable} ${cormorant.variable} ${dancingScript.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#FFF7FA] text-[#4A153B] font-sans selection:bg-[#FFD1E3] selection:text-[#8E1D56] overflow-x-hidden">
+      <body className="min-h-screen bg-[#FFF7FA] text-[#4A153B] font-sans selection:bg-[#FFD1E3] selection:text-[#8E1D56] overflow-x-clip">
         <ThemeRegistry>{children}</ThemeRegistry>
       </body>
     </html>

@@ -49,6 +49,7 @@ export function SparkleCursor() {
     };
 
     const handleMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       const now = performance.now();
       if (now - lastSpawn < 28) return;
       lastSpawn = now;

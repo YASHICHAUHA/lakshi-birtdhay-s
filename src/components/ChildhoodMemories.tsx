@@ -155,7 +155,7 @@ export function ChildhoodMemories() {
                 }
                 sx={{
                   position: "relative",
-                  height: { xs: 390, sm: 450 },
+                  height: { xs: 330, sm: 450 },
                   borderRadius: "22px",
                   overflow: "hidden",
                   border: "3px solid #FFFFFF",
@@ -230,7 +230,7 @@ export function ChildhoodMemories() {
                     border: "1px solid #F6C9DB",
                     boxShadow: "0 14px 34px -24px rgba(216, 59, 120, 0.32)",
                     transition: "transform 200ms ease",
-                    "&:hover": { transform: "translateX(4px)" },
+                    "&:hover": { transform: { md: "translateX(4px)" } },
                   }}
                 >
                   <CardContent sx={{ p: 3, "&:last-child": { pb: 3 } }}>

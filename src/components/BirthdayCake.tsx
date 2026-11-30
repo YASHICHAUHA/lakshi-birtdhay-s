@@ -131,7 +131,7 @@ export function BirthdayCake() {
             <Box
               sx={{
                 width: "100%",
-                maxWidth: 350,
+                maxWidth: { xs: 290, sm: 350 },
                 filter: "drop-shadow(0 18px 28px rgba(216, 59, 120, 0.2))",
               }}
             >
